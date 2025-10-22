@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\forms\SubscriptionForm;
 use app\repositories\AuthorRepository;
 use app\search\BookSearch;
 use Yii;
@@ -52,12 +53,14 @@ class AuthorController extends Controller
     public function actionView($id)
     {
         $author = $this->authorRepository->getOneById($id);
-
         $bookDataProvider = (new BookSearch())->search(['authorId' => $author->id], '');
+        $subscriptionForm = new SubscriptionForm();
+        $subscriptionForm->authorId = $author->id;
 
         return $this->render('view', [
             'author' => $author,
             'bookDataProvider' => $bookDataProvider,
+            'subscriptionForm' => $subscriptionForm,
         ]);
     }
 }
