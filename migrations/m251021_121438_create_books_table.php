@@ -10,6 +10,7 @@ class m251021_121438_create_books_table extends Migration
     private string $tableName = '{{%books}}';
     private string $createdByFk = 'fk-books-created_by';
     private string $updatedByFk = 'fk-books-updated_by';
+    private string $indexReleaseYear = 'i-books-release_year';
 
     /**
      * {@inheritdoc}
@@ -42,6 +43,12 @@ class m251021_121438_create_books_table extends Migration
             'updated_by',
             '{{%users}}',
             'id',
+        );
+
+        $this->createIndex(
+            $this->indexReleaseYear,
+            $this->tableName,
+            'release_year'
         );
     }
 
