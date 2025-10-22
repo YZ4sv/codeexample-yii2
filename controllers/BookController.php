@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\enum\UserRoleEnum;
 use app\forms\BookForm;
 use app\orchestrators\CreateBookOrchestrator;
 use app\orchestrators\DeleteBookOrchestrator;
@@ -9,6 +10,7 @@ use app\orchestrators\UpdateBookOrchestrator;
 use app\repositories\BookRepository;
 use app\search\BookSearch;
 use app\services\BookService;
+use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\UploadedFile;
@@ -35,19 +37,31 @@ class BookController extends Controller
     /**
      * @inheritDoc
      */
-    public function behaviors()
+    public function behaviors(): array
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::class,
-                    'actions' => [
-                        'delete' => ['POST'],
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'actions' => ['create', 'update', 'delete'],
+                        'roles' => [UserRoleEnum::USER->value],
+                    ],
+                    [
+                        'allow' => true,
+                        'actions' => ['index', 'view'],
+                        'roles' => ['?', '@'],
                     ],
                 ],
-            ]
-        );
+            ],
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'delete' => ['POST'],
+                ],
+            ],
+        ];
     }
 
     public function actionIndex()

@@ -1,5 +1,6 @@
 <?php
 
+use app\enum\UserRoleEnum;
 use yii\helpers\Html;
 use yii\widgets\ListView;
 
@@ -14,11 +15,11 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <h1><?= Html::encode($this->title) ?></h1>
 
+    <?php if (Yii::$app->user->can(UserRoleEnum::USER->value)) : ?>
     <p>
-        <?= Html::a('Create Book', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Создать книгу', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
-
-    <?php echo $this->render('_search', ['model' => $searchModel]); ?>
+    <?php endif; ?>
 
     <?= ListView::widget([
         'dataProvider' => $dataProvider,

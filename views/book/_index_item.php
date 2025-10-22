@@ -9,7 +9,9 @@ use yii\helpers\Url;
 
 <h2><?= $model->title ?></h2>
 
-<img src="<?= $model->general_page_photo_path ?>" alt="<?= $model->title ?>">
+<?php if ($model->general_page_photo_path !== null): ?>
+    <img src="<?= $model->general_page_photo_path ?>" alt="<?= $model->title ?>">
+<?php endif; ?>
 
 <p>
     <?php

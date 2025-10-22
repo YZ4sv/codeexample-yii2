@@ -51,7 +51,9 @@ $config = [
                 '<controller:[\w-]+>/<action:[\w-]+>/<id:\d+>' => '<controller>/<action>',
             ],
         ],
-
+        'authManager' => [
+            'class' => yii\rbac\PhpManager::class,
+        ],
     ],
     'params' => $params,
 ];

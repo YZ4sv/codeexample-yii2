@@ -15,6 +15,7 @@ use app\models\User;
 use Faker\Factory;
 use Faker\Generator;
 use RuntimeException;
+use Yii;
 use yii\console\Controller;
 use yii\console\ExitCode;
 
@@ -35,7 +36,8 @@ class DataController extends Controller
      */
     public function actionIndex()
     {
-        //$this->createUser();
+        $this->createUser();
+        $this->makeRbac();
         $authorIds = $this->generateAuthors();
         $booksIds = $this->generateBook();
         $this->generateAuthorBookRelations($authorIds, $booksIds);
@@ -118,5 +120,28 @@ class DataController extends Controller
                 }
             }
         }
+    }
+
+    private function makeRbac()
+    {
+        $auth = Yii::$app->getAuthManager();
+        $auth->removeAll();
+
+        $site = $auth->createPermission('site');
+        $site->description = 'Site';
+        $auth->add($site);
+
+        $userRole = $auth->createRole('user');
+        $userRole->description = 'User';
+        $auth->add($userRole);
+
+        $guest = $auth->createRole('guest');
+        $guest->description = 'Guest';
+        $auth->add($guest);
+
+        $auth->addChild($guest, $userRole);
+        $auth->addChild($guest, $site);
+
+        $auth->assign($userRole, 1);
     }
 }

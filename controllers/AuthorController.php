@@ -3,7 +3,9 @@
 namespace app\controllers;
 
 use app\repositories\AuthorRepository;
+use app\search\BookSearch;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\Response;
 
@@ -45,5 +47,17 @@ class AuthorController extends Controller
         }
 
         return ['results' => $result];
+    }
+
+    public function actionView($id)
+    {
+        $author = $this->authorRepository->getOneById($id);
+
+        $bookDataProvider = (new BookSearch())->search(['authorId' => $author->id], '');
+
+        return $this->render('view', [
+            'author' => $author,
+            'bookDataProvider' => $bookDataProvider,
+        ]);
     }
 }

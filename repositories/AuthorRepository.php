@@ -7,6 +7,7 @@ use app\models\AuthorBook;
 use app\models\Book;
 use yii\db\Expression;
 use yii\db\Query;
+use yii\web\NotFoundHttpException;
 
 class AuthorRepository
 {
@@ -15,6 +16,19 @@ class AuthorRepository
         return Author::find()
             ->where(['id' => $id])
             ->one();
+    }
+
+    public function getOneById(int $id): Author
+    {
+        $author = Author::find()
+            ->where(['id' => $id])
+            ->one();
+
+        if ($author === null) {
+            throw new NotFoundHttpException('Автор не найден');
+        }
+
+        return $author;
     }
 
     /**
